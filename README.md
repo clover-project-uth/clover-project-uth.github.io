@@ -30,7 +30,7 @@ Public static website of **Clover Project** (Student team, Dept. of Electrical a
 3. Edit strings inside `CLOVER_COPY.en` (English, default) and keep `CLOVER_COPY.el` (Greek) equal in meaning.
 4. Keep visible text free of em dashes (use periods, commas, colons, or parentheses).
 
-### 2. Add, edit, or remove a team member
+### 2. Add, edit, or remove a team member (with adjustable photo framing)
 1. *(Optional)* Upload the member's portrait into `assets/team/` (for example `assets/team/name.jpg`).
 2. Open `team-data.js` and copy one member block inside `window.CLOVER_TEAM`:
    ```js
@@ -39,7 +39,9 @@ Public static website of **Clover Project** (Student team, Dept. of Electrical a
      role: { en: "Role · Dept. of ECE", el: "Ρόλος · ΤΗΜΜΥ" },
      initials: "FN",
      photo: "./assets/team/name.jpg", // Leave "" to show initials
-     projects: [], // Optional: [{ en: "Project Name", el: "Όνομα Έργου" }]
+     photoPosition: "50% 25%",        // Adjust crop: "X% Y%" (lower Y% focuses higher on the face)
+     photoZoom: 1,                    // Adjust zoom: 1 = normal, 1.15 = 15% closer
+     projects: [],                    // Optional: [{ en: "Project Name", el: "Όνομα Έργου" }]
      links: {
        linkedin: "",
        email: "",

@@ -226,6 +226,12 @@
       img.src = member.photo.trim();
       img.alt = nameText;
       img.loading = "lazy";
+      if (member.photoPosition) {
+        img.style.setProperty("--photo-pos", String(member.photoPosition));
+      }
+      if (typeof member.photoZoom === "number" && member.photoZoom > 0) {
+        img.style.setProperty("--photo-zoom", String(member.photoZoom));
+      }
       photoLayer.appendChild(img);
     } else {
       const monoFrame = document.createElement("div");
@@ -418,6 +424,35 @@
       updateNavSliderToActive();
     });
   }
+
+  /* Handle ALL in-page anchor clicks (Hero "Join the team", "Read our mission",
+     and top-left "Clover Project" brand button) so smooth scrolling never stutters
+     the nav pill across intermediate sections. Manual mouse/touch scrolling still
+     transitions cleanly through every section both up and down. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || (navList && navList.contains(a))) return;
+    const href = a.getAttribute("href");
+    if (!href) return;
+
+    if (href === "#arrival") {
+      hoveredNavLink = null;
+      activeNavHref = "";
+      scrollLockUntil = Date.now() + 950;
+      moveNavSliderTo(null);
+      return;
+    }
+
+    const matchingNavLink = getVisibleNavLinks().find(
+      (link) => link.getAttribute("href") === href
+    );
+    if (matchingNavLink) {
+      hoveredNavLink = null;
+      activeNavHref = href;
+      scrollLockUntil = Date.now() + 950;
+      moveNavSliderTo(matchingNavLink);
+    }
+  });
 
   function syncActiveNavOnScroll() {
     if (Date.now() < scrollLockUntil) return;

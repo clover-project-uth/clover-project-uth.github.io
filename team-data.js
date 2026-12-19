@@ -22,6 +22,8 @@ window.CLOVER_TEAM = [
     },
     initials: "NV",
     photo: "", // Example when ready: "./assets/team/nikolaos.jpg"
+    photoPosition: "50% 25%", // Adjust framing: "horizontal% vertical%" (e.g. "50% 20%" shows higher up)
+    photoZoom: 1, // Adjust zoom: 1 = normal, 1.15 = 15% closer
     projects: [], // Optional: e.g. [{ en: "Park Bioacoustics", el: "Βιοακουστική Πάρκου" }]
     links: {
       linkedin: "https://www.linkedin.com/in/nikolaos-vatopoulos-252315382/",
@@ -43,6 +45,9 @@ window.CLOVER_TEAM = [
     },
     initials: "FN",
     photo: "", // "./assets/team/member-name.jpg"
+    photoPosition: "50% 25%", // "left/right% top/bottom%" to center the face
+    photoZoom: 1,             // 1 = default, 1.1 - 1.3 = zoom in slightly
+    projects: [],             // Optional: [{ en: "Project Name", el: "Όνομα Έργου" }]
     links: {
       linkedin: "",
       email: "",
