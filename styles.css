@@ -719,6 +719,15 @@ a:hover {
   padding-bottom: clamp(1.25rem, 2.5vh, 2.25rem);
 }
 
+/* During programmatic button jumps past Mission, un-pin sticky so viewport never stalls */
+html.is-fast-jumping .mission-sticky {
+  position: relative;
+  height: 100%;
+  min-height: 100%;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 .mission-grid-overlay {
   position: absolute;
   inset: 0;

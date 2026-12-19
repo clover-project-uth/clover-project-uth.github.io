@@ -385,6 +385,112 @@
     moveNavSliderTo(target);
   }
 
+  /* ------------------------------------------------------------------------
+     4b. Smooth Programmatic Anchor Jump (never gets stuck on sticky Mission)
+     ------------------------------------------------------------------------ */
+  let jumpRafId = null;
+  let isJumping = false;
+
+  function cancelJump() {
+    if (jumpRafId) {
+      window.cancelAnimationFrame(jumpRafId);
+      jumpRafId = null;
+    }
+    if (isJumping) {
+      isJumping = false;
+      root.classList.remove("is-fast-jumping");
+      scrollLockUntil = 0;
+      updateScrollVariables();
+    }
+  }
+
+  window.addEventListener("wheel", cancelJump, { passive: true });
+  window.addEventListener("touchstart", cancelJump, { passive: true });
+
+  function smoothJumpToHash(href) {
+    const targetId = href.slice(1);
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    if (!targetEl && href !== "#arrival") return;
+
+    cancelJump();
+
+    const headerEl = document.querySelector(".site-header");
+    const headerOffset = headerEl ? headerEl.offsetHeight : 72;
+    let targetY = 0;
+    if (href !== "#arrival" && targetEl) {
+      const rect = targetEl.getBoundingClientRect();
+      const rawTop = rect.top + window.scrollY;
+      targetY =
+        href === "#mission"
+          ? rawTop
+          : Math.max(0, rawTop - headerOffset);
+    }
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+
+    // Update nav highlight cleanly right away
+    hoveredNavLink = null;
+    if (href === "#arrival") {
+      activeNavHref = "";
+      moveNavSliderTo(null);
+    } else {
+      const matchingNavLink = getVisibleNavLinks().find(
+        (link) => link.getAttribute("href") === href
+      );
+      if (matchingNavLink) {
+        activeNavHref = href;
+        moveNavSliderTo(matchingNavLink);
+      }
+    }
+
+    if (reducedMotionQuery.matches || Math.abs(distance) < 4) {
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      updateScrollVariables();
+      syncActiveNavOnScroll();
+      return;
+    }
+
+    // Only un-pin Mission sticky when flying past Mission to another section
+    const bypassMissionSticky = href !== "#mission";
+    isJumping = true;
+    scrollLockUntil = Date.now() + 700;
+    if (bypassMissionSticky) {
+      root.classList.add("is-fast-jumping");
+    }
+
+    const duration = 520;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Crisp cubic ease-in-out for smooth takeoff and soft landing
+      const eased =
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const nextY = startY + distance * eased;
+      window.scrollTo({ top: nextY, behavior: "instant" });
+
+      if (t < 1 && isJumping) {
+        jumpRafId = window.requestAnimationFrame(step);
+      } else {
+        jumpRafId = null;
+        isJumping = false;
+        root.classList.remove("is-fast-jumping");
+        scrollLockUntil = 0;
+        updateScrollVariables();
+        if (href === "#arrival") {
+          activeNavHref = "";
+          moveNavSliderTo(null);
+        } else {
+          syncActiveNavOnScroll();
+        }
+      }
+    }
+
+    jumpRafId = window.requestAnimationFrame(step);
+  }
+
   if (navList) {
     navList.addEventListener("pointerover", (e) => {
       const a = e.target.closest("a");
@@ -397,18 +503,6 @@
     navList.addEventListener("pointerleave", () => {
       hoveredNavLink = null;
       updateNavSliderToActive();
-    });
-
-    navList.addEventListener("click", (e) => {
-      const a = e.target.closest("a");
-      if (a && navList.contains(a)) {
-        const href = a.getAttribute("href");
-        if (href && href.startsWith("#")) {
-          activeNavHref = href;
-          scrollLockUntil = Date.now() + 750;
-          moveNavSliderTo(a);
-        }
-      }
     });
 
     navList.addEventListener("focusin", (e) => {
@@ -425,33 +519,18 @@
     });
   }
 
-  /* Handle ALL in-page anchor clicks (Hero "Join the team", "Read our mission",
-     and top-left "Clover Project" brand button) so smooth scrolling never stutters
-     the nav pill across intermediate sections. Manual mouse/touch scrolling still
-     transitions cleanly through every section both up and down. */
+  /* Intercept all in-page anchor clicks (#arrival, #mission, #snfcc, #projects, #team, #join)
+     for silky jump without Mission sticky stall. Manual scrolling stays 100% native. */
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a || (navList && navList.contains(a))) return;
+    if (!a) return;
     const href = a.getAttribute("href");
-    if (!href) return;
+    if (!href || href === "#" || href === "#main-content") return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
 
-    if (href === "#arrival") {
-      hoveredNavLink = null;
-      activeNavHref = "";
-      scrollLockUntil = Date.now() + 950;
-      moveNavSliderTo(null);
-      return;
-    }
-
-    const matchingNavLink = getVisibleNavLinks().find(
-      (link) => link.getAttribute("href") === href
-    );
-    if (matchingNavLink) {
-      hoveredNavLink = null;
-      activeNavHref = href;
-      scrollLockUntil = Date.now() + 950;
-      moveNavSliderTo(matchingNavLink);
-    }
+    e.preventDefault();
+    smoothJumpToHash(href);
   });
 
   function syncActiveNavOnScroll() {
