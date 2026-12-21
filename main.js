@@ -48,6 +48,7 @@
     const section = document.getElementById("projects");
     const grid = document.getElementById("projects-grid");
     const navItem = document.getElementById("nav-projects-item");
+    const mobileNavItem = document.getElementById("mobile-nav-projects-item");
     const dict = window.CLOVER_COPY && window.CLOVER_COPY[lang];
     if (!section || !grid || !dict) return;
 
@@ -58,11 +59,13 @@
     if (list.length === 0) {
       section.hidden = true;
       if (navItem) navItem.hidden = true;
+      if (mobileNavItem) mobileNavItem.hidden = true;
       return;
     }
 
     section.hidden = false;
     if (navItem) navItem.hidden = false;
+    if (mobileNavItem) mobileNavItem.hidden = false;
     grid.innerHTML = "";
 
     list.forEach((proj) => {
@@ -333,10 +336,59 @@
      ------------------------------------------------------------------------ */
   const navList = document.getElementById("nav-links");
   const navSlider = document.getElementById("nav-slider");
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  const mobileNavMenu = document.getElementById("mobile-nav-menu");
   let activeNavHref = "";
   let hoveredNavLink = null;
   let sliderVisible = false;
   let scrollLockUntil = 0;
+
+  function syncMobileMenuAria() {
+    if (!mobileMenuToggle || !mobileNavMenu) return;
+    const isOpen = mobileNavMenu.classList.contains("is-open");
+    const dict = window.CLOVER_COPY && window.CLOVER_COPY[currentLang];
+    const openLabel = (dict && dict.nav && dict.nav.menuOpen) || "Open navigation menu";
+    const closeLabel = (dict && dict.nav && dict.nav.menuClose) || "Close navigation menu";
+    mobileMenuToggle.setAttribute("aria-expanded", String(isOpen));
+    mobileMenuToggle.setAttribute("aria-label", isOpen ? closeLabel : openLabel);
+  }
+
+  function closeMobileMenu() {
+    if (!mobileNavMenu || !mobileNavMenu.classList.contains("is-open")) return;
+    mobileNavMenu.classList.remove("is-open");
+    syncMobileMenuAria();
+  }
+
+  function syncMobileActiveLink() {
+    if (!mobileNavMenu) return;
+    mobileNavMenu.querySelectorAll("a").forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("href") === activeNavHref);
+    });
+  }
+
+  if (mobileMenuToggle && mobileNavMenu) {
+    mobileMenuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      mobileNavMenu.classList.toggle("is-open");
+      syncMobileMenuAria();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (
+        mobileNavMenu.classList.contains("is-open") &&
+        !mobileNavMenu.contains(e.target) &&
+        !mobileMenuToggle.contains(e.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMobileMenu();
+      }
+    });
+  }
 
   function getVisibleNavLinks() {
     if (!navList) return [];
@@ -383,6 +435,7 @@
       links.find((a) => a.getAttribute("href") === activeNavHref) ||
       null;
     moveNavSliderTo(target);
+    syncMobileActiveLink();
   }
 
   /* ------------------------------------------------------------------------
@@ -434,14 +487,16 @@
     if (href === "#arrival") {
       activeNavHref = "";
       moveNavSliderTo(null);
+      syncMobileActiveLink();
     } else {
+      activeNavHref = href;
       const matchingNavLink = getVisibleNavLinks().find(
         (link) => link.getAttribute("href") === href
       );
       if (matchingNavLink) {
-        activeNavHref = href;
         moveNavSliderTo(matchingNavLink);
       }
+      syncMobileActiveLink();
     }
 
     if (reducedMotionQuery.matches || Math.abs(distance) < 4) {
@@ -530,6 +585,7 @@
     if (!target) return;
 
     e.preventDefault();
+    closeMobileMenu();
     smoothJumpToHash(href);
   });
 
@@ -590,6 +646,7 @@
 
     renderProjects(lang);
     renderTeamRoster(lang);
+    syncMobileMenuAria();
     window.requestAnimationFrame(() => updateNavSliderToActive());
   }
 
@@ -721,6 +778,7 @@
   window.addEventListener(
     "resize",
     () => {
+      if (!mobileQuery.matches) closeMobileMenu();
       updateScrollVariables();
       updateNavSliderToActive();
     },

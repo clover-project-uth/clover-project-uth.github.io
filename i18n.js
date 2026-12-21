@@ -10,7 +10,8 @@
 window.CLOVER_CONFIG = {
   googleFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSe506KIVNWA7UW6BZ65G44q3Mc8uFo3f9OA-YS7T93bMd8xQA/viewform?usp=dialog",
-  instagramUrl: "https://www.instagram.com/clover.project.uth/"
+  instagramUrl: "https://www.instagram.com/clover.project.uth/",
+  linkedinUrl: "https://www.linkedin.com/company/clover-project/"
 };
 
 window.CLOVER_COPY = {
@@ -25,7 +26,9 @@ window.CLOVER_COPY = {
       snfcc: "SNFCC",
       projects: "Projects",
       team: "Team",
-      join: "Join"
+      join: "Join",
+      menuOpen: "Open navigation menu",
+      menuClose: "Close navigation menu"
     },
     hero: {
       meta: "Volos, Greece · Dept. of ECE, UTH",
@@ -43,7 +46,7 @@ window.CLOVER_COPY = {
       heading: "Careful engineering, grounded in the real world.",
       statements: [
         "We are a student engineering team starting from real environmental needs: flora, fauna, and the ecosystems around us.",
-        "We turn university theory into working systems, building original projects with scientific honesty, respect for nature, and care for privacy and safety.",
+        "We turn university theory into working systems, building original projects with engineering rigor, reproducible machine learning, and respect for nature.",
         "Our long-term goal is straightforward: engineering that benefits both nature and people."
       ],
       lensStatusBotanical: "FIELD OBSERVATION",
@@ -60,10 +63,10 @@ window.CLOVER_COPY = {
         },
         {
           title: "Data Processing",
-          desc: "Verified pipelines that protect sensitive locations"
+          desc: "Verified pipelines for clean, reliable field datasets"
         }
       ],
-      principlesLine: "Scientific honesty · Respect for nature · Privacy and safety"
+      principlesLine: "Engineering rigor · Reproducible ML · Respect for nature"
     },
     snfcc: {
       heading: "Stavros Niarchos Foundation Cultural Center (SNFCC)",
@@ -93,16 +96,20 @@ window.CLOVER_COPY = {
     join: {
       heading: "Build the first chapter with us.",
       body:
-        "Open to University of Thessaly students from all years and departments who want to apply engineering to real environmental challenges.",
+        "Open to University of Thessaly students from all years and departments who want to apply engineering to real environmental challenges. Admission is selective, focusing on autonomy, initiative, and self-driven teammates who actively move projects forward.",
       cta: "Join the team",
       ctaPendingNotice:
         "Application form link will be added right before public launch. In the meantime, you can message us on Instagram (@clover.project.uth).",
       privacyNote:
         "Opens an external Google Form. This website uses no cookies or tracking. Google processes any details you choose to submit.",
-      instagramLabel: "Follow updates on Instagram",
+      followLabel: "Follow our work",
       instagramHandle: "@clover.project.uth",
+      linkedinHandle: "LinkedIn",
       collabLabel: "Interested in collaborating?",
-      collabAction: "Message us on Instagram",
+      collabOr: "or",
+      collabInstagram: "Instagram",
+      collabLinkedin: "LinkedIn",
+      collabPrefix: "Message us on",
       affiliation:
         "Clover Project · Student team, Dept. of Electrical and Computer Engineering, University of Thessaly"
     }
@@ -119,7 +126,9 @@ window.CLOVER_COPY = {
       snfcc: "ΚΠΙΣΝ",
       projects: "Έργα",
       team: "Ομάδα",
-      join: "Συμμετοχή"
+      join: "Συμμετοχή",
+      menuOpen: "Άνοιγμα μενού πλοήγησης",
+      menuClose: "Κλείσιμο μενού πλοήγησης"
     },
     hero: {
       meta: "Βόλος · ΤΗΜΜΥ, Πανεπιστήμιο Θεσσαλίας",
@@ -137,7 +146,7 @@ window.CLOVER_COPY = {
       heading: "Προσεκτική μηχανική, με βάση τον πραγματικό κόσμο.",
       statements: [
         "Είμαστε μια φοιτητική ομάδα μηχανικών που ξεκινά από πραγματικές περιβαλλοντικές ανάγκες: τη χλωρίδα, την πανίδα και τα οικοσυστήματα γύρω μας.",
-        "Μετατρέπουμε τη θεωρία του πανεπιστημίου σε λειτουργικά συστήματα, δημιουργώντας πρωτότυπα έργα με επιστημονική ειλικρίνεια, σεβασμό στη φύση και μέριμνα για την ιδιωτικότητα και την ασφάλεια.",
+        "Μετατρέπουμε τη θεωρία του πανεπιστημίου σε λειτουργικά συστήματα, δημιουργώντας πρωτότυπα έργα με ακρίβεια μηχανικής, αναπαραγώγιμη μηχανική μάθηση και σεβασμό στη φύση.",
         "Ο μακροπρόθεσμος στόχος μας είναι απλός: μηχανική που ωφελεί τόσο τη φύση όσο και τον άνθρωπο."
       ],
       lensStatusBotanical: "ΠΑΡΑΤΗΡΗΣΗ ΠΕΔΙΟΥ",
@@ -154,11 +163,11 @@ window.CLOVER_COPY = {
         },
         {
           title: "Επεξεργασία Δεδομένων",
-          desc: "Αξιόπιστες ροές που προστατεύουν ευαίσθητες τοποθεσίες"
+          desc: "Επαληθευμένες ροές για καθαρά, αξιόπιστα δεδομένα πεδίου"
         }
       ],
       principlesLine:
-        "Επιστημονική ειλικρίνεια · Σεβασμός στη φύση · Ιδιωτικότητα και ασφάλεια"
+        "Ακρίβεια μηχανικής · Αναπαραγώγιμη ML · Σεβασμός στη φύση"
     },
     snfcc: {
       heading: "Κέντρο Πολιτισμού Ίδρυμα Σταύρος Νιάρχος (ΚΠΙΣΝ)",
@@ -188,16 +197,20 @@ window.CLOVER_COPY = {
     join: {
       heading: "Χτίσε το πρώτο κεφάλαιο μαζί μας.",
       body:
-        "Ανοιχτή σε φοιτητές του Πανεπιστημίου Θεσσαλίας από όλα τα έτη και τμήματα που θέλουν να εφαρμόσουν τη μηχανική σε πραγματικές περιβαλλοντικές προκλήσεις.",
+        "Ανοιχτή σε φοιτητές του Πανεπιστημίου Θεσσαλίας από όλα τα έτη και τμήματα που θέλουν να εφαρμόσουν τη μηχανική σε πραγματικές περιβαλλοντικές προκλήσεις. Η επιλογή είναι αυστηρή και εστιάζει στην αυτονομία, την πρωτοβουλία και σε άτομα που αναζητούν ενεργά τρόπους να εξελίσσουν τα έργα.",
       cta: "Αίτηση συμμετοχής",
       ctaPendingNotice:
         "Ο σύνδεσμος της φόρμας αίτησης θα προστεθεί ακριβώς πριν τη δημοσίευση. Στο μεταξύ, μπορείς να μας στείλεις μήνυμα στο Instagram (@clover.project.uth).",
       privacyNote:
         "Ανοίγει εξωτερική φόρμα Google. Αυτή η ιστοσελίδα δεν χρησιμοποιεί cookies ή ιχνηλάτηση. Η Google επεξεργάζεται όσα στοιχεία επιλέξεις να υποβάλεις.",
-      instagramLabel: "Ακολούθησε τα νέα μας στο Instagram",
+      followLabel: "Ακολούθησε την πορεία μας",
       instagramHandle: "@clover.project.uth",
+      linkedinHandle: "LinkedIn",
       collabLabel: "Ενδιαφέρεστε για συνεργασία;",
-      collabAction: "Στείλτε μας μήνυμα στο Instagram",
+      collabOr: "ή",
+      collabInstagram: "Instagram",
+      collabLinkedin: "LinkedIn",
+      collabPrefix: "Στείλτε μας μήνυμα σε",
       affiliation:
         "Clover Project · Φοιτητική ομάδα, Τμήμα Ηλεκτρολόγων Μηχανικών και Μηχανικών Υπολογιστών, Πανεπιστήμιο Θεσσαλίας"
     }

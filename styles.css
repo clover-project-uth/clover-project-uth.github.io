@@ -300,9 +300,148 @@ a:hover {
   border-color: var(--action);
 }
 
+/* Mobile top-right section menu: opens directly from the button corner */
+.mobile-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-menu-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-control-h);
+  height: var(--header-control-h);
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"] {
+  background: var(--surface-tint);
+  border-color: rgba(11, 122, 80, 0.45);
+}
+
+.mobile-menu-icon {
+  position: relative;
+  width: 17px;
+  height: 12px;
+  display: block;
+}
+
+.mobile-menu-icon span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.8px;
+  border-radius: 2px;
+  background-color: var(--ink);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.mobile-menu-icon span:nth-child(1) {
+  top: 0;
+}
+
+.mobile-menu-icon span:nth-child(2) {
+  top: 5px;
+}
+
+.mobile-menu-icon span:nth-child(3) {
+  top: 10px;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(1) {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .mobile-menu-icon span:nth-child(3) {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.mobile-nav-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 184px;
+  margin: 0;
+  padding: 0.42rem;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 18px 42px rgba(10, 47, 24, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  transform-origin: top right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.92) translateY(-6px);
+  transition: opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s ease;
+  z-index: 120;
+}
+
+.mobile-nav-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.mobile-nav-menu li {
+  margin: 0;
+}
+
+.mobile-nav-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mobile-nav-menu a:hover,
+.mobile-nav-menu a:focus-visible {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.mobile-nav-menu a.is-active {
+  background-color: var(--action);
+  color: var(--bg);
+}
+
 @media (min-width: 740px) {
   .nav-links {
     display: flex;
+  }
+
+  .mobile-menu-wrap {
+    display: none;
   }
 }
 
@@ -1204,6 +1343,100 @@ html.is-fast-jumping .mission-sticky {
   color: var(--ink-secondary);
 }
 
+/* Understated SNFCC official website & social links inside sunlit pavilion */
+.snfcc-links {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: -0.45rem;
+}
+
+.snfcc-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 32px;
+  padding: 0 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(13, 57, 30, 0.12);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.snfcc-site-link svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.snfcc-site-link .snfcc-link-arrow {
+  width: 11px;
+  height: 11px;
+  opacity: 0.65;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.snfcc-site-link:hover {
+  background: var(--surface-tint);
+  border-color: rgba(11, 122, 80, 0.34);
+  color: var(--ink);
+  transform: translateY(-1.5px);
+}
+
+.snfcc-site-link:hover .snfcc-link-arrow {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+.snfcc-links-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(13, 57, 30, 0.14);
+}
+
+.snfcc-social-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.snfcc-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(13, 57, 30, 0.12);
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.snfcc-social-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.snfcc-social-btn:hover {
+  background: var(--surface-tint);
+  border-color: rgba(11, 122, 80, 0.34);
+  color: var(--ink);
+  transform: translateY(-1.5px);
+}
+
 @media (min-width: 880px) {
   .snfcc-band {
     grid-template-columns: minmax(0, 1.3fr) minmax(310px, 0.9fr);
@@ -1841,6 +2074,50 @@ html.is-fast-jumping .mission-sticky {
   font-weight: 500;
 }
 
+.join-social-row {
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+}
+
+.join-social-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.join-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.join-social-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--action);
+  flex-shrink: 0;
+}
+
+.join-social-pill:hover {
+  background: var(--surface-tint);
+  border-color: rgba(11, 122, 80, 0.4);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
 .site-colophon {
   max-width: 860px;
   margin: clamp(2.25rem, 5vh, 3.25rem) auto 0;
@@ -1999,7 +2276,9 @@ html.is-fast-jumping .mission-sticky {
   .lens-ring-inner,
   .reticle-ring-outer,
   .reticle-ring-emerald,
-  .nav-slider {
+  .nav-slider,
+  .mobile-nav-menu,
+  .mobile-menu-icon span {
     transform: none !important;
     transition: none !important;
   }
